@@ -44,13 +44,22 @@ int main(void) {
         }
 
         case 2: {
-                char src[100], dst[20];
-                printf("Enter a string: ");
-                fgets(src, sizeof(src), stdin);
-                str_copy(dst, src, sizeof(dst));
-                printf("Copy: %s\n", dst);
-                break;
-            }
+            char src[100], dst[20];
+            int size;
+
+            printf("Enter string to copy: ");
+            fgets(src, sizeof(src), stdin);
+
+            printf("Enter destination buffer size: ");
+            scanf("%d", &size);
+            getchar();   // clears the leftover newline after scanf
+
+            str_copy(dst, src, size);
+
+            printf("Destination: %s\n", dst);
+
+            break;
+        }
 
         case 3: {
                 char a[100], b[100];
@@ -58,14 +67,16 @@ int main(void) {
                 fgets(a, sizeof(a), stdin);
                 printf("Enter a string: ");
                 fgets(b, sizeof(b), stdin);
-                if(str_compare(a, b)>0){
-                    printf("Positive\n");
+                int result = str_compare(a, b);
+
+                if (result < 0) {
+                    printf("comes before\n");
                 }
-                if(str_compare(a, b)<0){
-                    printf("Negative\n");
+                else if (result > 0) {
+                    printf("comes after\n");
                 }
-                if(str_compare(a, b)==0){
-                    printf("0\n");
+                else {
+                    printf("same\n");
                 }
                 break;
             }
@@ -100,7 +111,7 @@ int main(void) {
                 printf("Enter character: ");
                 scanf("%c", &c);
                 getchar();
-                printf("number of characters: %d\n", str_count_char(s, c));
+                printf("Count: %d\n", str_count_char(s, c));
                 break;
             }
 
@@ -109,7 +120,7 @@ int main(void) {
                 printf("Enter a string: ");
                 fgets(s, sizeof(s), stdin);
                 str_to_upper(s);
-                printf("capatilized: %s\n", s);
+                printf("Upper: %s\n", s);
                 break;
             }
 

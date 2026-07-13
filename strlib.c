@@ -1,61 +1,93 @@
 #include "strlib.h"
 
 int str_length(const char *s) {
-    int i = 0;
-    while (s[i] != '\0') i++;
-    return i;
+    int length = 0;
+
+    while (*s != '\0') {
+        length++;
+        s++;
+    }
+
+    return length;
 }
 
 void str_copy(char *dst, const char *src, int dst_size) {
-    int i = 0;
-    if (dst_size <= 0) return;
 
-    while (i < dst_size - 1 && src[i] != '\0') {
-        dst[i] = src[i];
-        i++;
+    if (dst_size <= 0)
+        return;
+
+    int count = 0;
+
+    while (count < dst_size - 1 && *src != '\0') {
+
+        *dst = *src;
+
+        dst++;
+        src++;
+        count++;
     }
-    dst[i] = '\0';
+
+    *dst = '\0';
 }
 
 int str_compare(const char *a, const char *b) {
-    int i = 0;
-    while (a[i] && b[i]) {
-        if (a[i] != b[i]) return a[i] - b[i];
-        i++;
+
+    while (*a && *b) {
+
+        if (*a != *b)
+            return *a - *b;
+
+        a++;
+        b++;
     }
-    return a[i] - b[i];
+
+    return *a - *b;
 }
 
 void str_reverse(char *s) {
-    int left = 0, right = 0;
 
-    while (s[right] != '\0') right++;
+    char *left = s;
+    char *right = s;
+
+    while (*right != '\0')
+        right++;
+
     right--;
 
     while (left < right) {
-        char tmp = s[left];
-        s[left] = s[right];
-        s[right] = tmp;
+
+        char temp = *left;
+        *left = *right;
+        *right = temp;
+
         left++;
         right--;
     }
 }
 
 int str_count_char(const char *s, char c) {
-    int i = 0, count = 0;
-    while (s[i] != '\0') {
-        if (s[i] == c) count++;
-        i++;
+
+    int count = 0;
+
+    while (*s != '\0') {
+
+        if (*s == c)
+            count++;
+
+        s++;
     }
+
     return count;
 }
 
 void str_to_upper(char *s) {
-    int i = 0;
-    while (s[i]) {
-        if (s[i] >= 'a' && s[i] <= 'z')
-            s[i] -= ('a' - 'A');
-        i++;
+
+    while (*s != '\0') {
+
+        if (*s >= 'a' && *s <= 'z')
+            *s -= ('a' - 'A');
+
+        s++;
     }
 }
 
